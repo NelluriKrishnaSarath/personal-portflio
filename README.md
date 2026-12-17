@@ -1,13 +1,64 @@
-# Django portfolio with WhatsApp
-Extract to a fresh folder. In PowerShell, open the folder containing manage.py and run each command.
+# 👋 Hi there! Welcome to Krishna Sarath Nelluri's GitHub Profile!
 
-    python -m pip install -r requirements.txt
-    python setup_whatsapp.py
-    python manage.py migrate
-    python manage.py runserver
+# Description:
+This is a personal portfolio website showcasing projects, skills, and contact information. Designed to deliver a professional online presence with a responsive and interactive user interface, this website is the perfect platform to display your achievements and expertise.
 
-Enter a WhatsApp number including country code and confirm with y. For India use 91 and the ten digits. The destination is visible to visitors. Use a public business number if preferred. Repeat setup and restart to change it. On a server, WHATSAPP_NUMBER (digits only) overrides the local .whatsapp file.
+# 🛠️ Languages Used
 
-Open http://127.0.0.1:8000/#contact and test from a different WhatsApp account. Enter a name and message. Continue to WhatsApp opens a draft. Confirm the recipient and press Send in WhatsApp. The link includes the draft text, so avoid sensitive information. No automatic sending, email or database storage of new drafts. Existing messages remain in the old project database. Keep the old folder for those records.
+**🚀HTML**: Semantic structure and layout
 
-Run python manage.py test to check form validation and link generation. Edit home/templates/index.html for profile information, home/views.py for project descriptions and home/static/style.css for styling. This project uses local development settings.
+**🚀CSS:** Styling, animations, and responsive design
+
+**🚀JavaScript:** Interactivity and dynamic features
+
+# ✨ Features
+
+**⚡️ Fully Responsive Design:**
+
+The website adapts seamlessly across all devices—mobile, tablet, and desktop.
+
+**⚡️ Interactive Navigation Menu and Smooth Scrolling:**
+
+Enhances user experience with smooth page transitions and an intuitive menu.
+
+**⚡️ Custom Animations:**
+
+Designed using CSS and JavaScript for a visually appealing experience.
+
+**⚡️ Contact Form with Email Integration:**
+
+A working contact form powered by a third-party service like EmailJS to receive inquiries directly
+
+# 📚 Website Sections
+
+**✔️ About:** Introduce yourself and your professional background.
+
+**✔️ Education:** Display your academic qualifications.
+
+**✔️ Experience:** Highlight your work experience and internships.
+
+**✔️ Projects**: Showcase your portfolio of completed projects.
+
+**✔️ Skills:** Highlight the tools, languages, and technologies you are proficient in.
+
+**✔️ Contact Info:** Provide visitors with your email, LinkedIn, or other contact methods.
+
+
+
+
+
+# 📧 Contact Information
+
+📍GitHub: https://github.com/NelluriKrishnaSarath
+
+📍Email: nellurikrishnasarath1@gmail.com
+
+
+
+
+
+
+
+
+# ⭐ Star this repository if you found it useful, or feel free to fork and customize it for your own portfolio needs! 😊
+
