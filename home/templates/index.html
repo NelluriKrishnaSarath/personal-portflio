@@ -1,0 +1,84 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krishna Sarath Nelluri | Python Developer</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top">KS<span>.</span></a>
+<nav id="navigation"><a href="#top">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a></nav>
+<a class="button" href="#contact">Get in touch <b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M4 4H16V16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></b></a>
+<button class="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+</header>
+<main>
+<section class="hero">
+<div>
+<small><i></i> Open to opportunities</small>
+<h1>Krishna Sarath<br><em>Nelluri</em><span>.</span></h1>
+<h3>Python Developer <span> / </span> AI &amp; ML</h3>
+<p>Based in Andhra Pradesh, India. I build web applications with Django and machine learning tools for images and motion data.</p>
+<div class="actions"><a class="button" href="#projects">View projects <b>↓</b></a><a href="#about">About me <b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M4 4H16V16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></b></a></div>
+</div>
+<img src="{% static 'image.png' %}" width="1600" height="1320" alt="">
+</section>
+<section id="projects">
+<small>01 &nbsp; / &nbsp; Portfolio</small>
+<h2>Selected <em>projects</em><span>.</span></h2>
+<div class="cards">
+{% for title,category,stack,summary,detail in projects %}
+<article>
+<div class="cover art{{ forloop.counter }}" aria-hidden="true">
+<svg viewBox="0 0 360 210" fill="none" stroke="currentColor">
+{% if forloop.first %}
+{% for n in '123456789012345678901234567890123456' %}<ellipse cx="180" cy="105" rx="110" ry="44" transform="rotate({% widthratio forloop.counter 1 5 %} 180 105)"/>{% endfor %}
+{% elif forloop.counter == 2 %}
+{% for n in '123456789012345678901234567890' %}<path d="M-10 115 Q50 10 108 81 T225 81 T380 66" transform="translate(0 {% widthratio forloop.counter 1 3 %})"/>{% endfor %}
+{% else %}
+<rect x="65" y="34" width="230" height="158" rx="9" fill="#faf7ee" stroke-width="2"/>
+<path d="M65 58H295 M81 46h4m5 0h4m5 0h4M84 141H180M84 151H180M84 161H141M200 140H274M200 151H256" stroke-width="3"/>
+<path d="M84 77H180V125H84Z" fill="#ed6436" stroke="none"/>
+<text x="198" y="116" font-family="Georgia" font-size="48" fill="currentColor">Aa</text>
+{% endif %}
+</svg>
+</div>
+<small>{{ category }}</small><h3>{{ title }}</h3><p>{{ summary }}</p>
+<details><summary>Project details</summary><p>{{ detail }}</p><strong>{{ stack }}</strong></details>
+</article>
+{% endfor %}
+</div>
+</section>
+<section id="about" class="split">
+<div><small>02 &nbsp; / &nbsp; Background</small><h2>About <em>me</em><span>.</span></h2></div>
+<div>
+<p>I’m Krishna, a Computer Science graduate from Repalle. I specialised in Artificial Intelligence and Machine Learning at Kakinada Institute of Engineering and Technology, graduating in 2025.</p>
+<h3>Internships</h3>
+<ul><li>IIIT Hyderabad · Machine Learning</li><li>Google AI-ML Virtual Internship · EduSkills</li><li>Bharat Intern · Web Development</li></ul>
+</div></section>
+<section id="skills" class="split">
+<div><small>03 &nbsp; / &nbsp; Skills</small><h2>My <em>toolkit</em><span>.</span></h2></div>
+<ul><li><strong>Languages</strong><br>Python, Java, JavaScript, SQL</li><li><strong>Web development</strong><br>Django, Flask, HTML, CSS, Bootstrap</li><li><strong>Machine learning</strong><br>TensorFlow, Keras, PyTorch, Scikit-learn, Pandas</li><li><strong>Databases &amp; tools</strong><br>MySQL, MongoDB, Git, GitHub</li></ul>
+</section>
+<section id="contact" class="split">
+<div><small>04 &nbsp; / &nbsp; Contact</small><h2>Let’s <em>talk</em><span>.</span></h2><p>Have a role or a project in mind? Let’s connect on WhatsApp.</p></div>
+{% if ready %}
+<form action="#contact" method="post">
+{% csrf_token %}{{ form.as_p }}
+<p>Continue to WhatsApp to review the message, then tap Send.</p>
+<button class="button chat" type="submit">Continue to WhatsApp <b>→</b></button>
+</form>
+{% else %}
+<p>WhatsApp contact is currently unavailable.{% if local %} Run <code>python setup_whatsapp.py</code> and restart Django.{% endif %}</p>
+{% endif %}
+</section>
+</main>
+<footer>© {% now "Y" %} Krishna Sarath Nelluri <a href="#top">Back to top ↑</a></footer>
+<script>
+const menu = document.querySelector('.menu'), nav = document.querySelector('nav');
+menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
+nav.onclick = () => {nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};
+</script>
+</body></html>

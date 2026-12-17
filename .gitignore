@@ -1,0 +1,6 @@
+.local-key
+db.sqlite3
+.venv/
+__pycache__/
+.email.json
+.whatsapp
